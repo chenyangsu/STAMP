@@ -68,7 +68,7 @@ def _plot_bootstrapped_pr_curve(
             Float[np.ndarray, "recall"],  # noqa: F821
             Float[np.ndarray, "recall"],  # noqa: F821
         ],
-        np.quantile(interp_prcs, [0.025, 0.975], axis=0),
+        np.nanquantile(interp_prcs, [0.025, 0.975], axis=0),
     )
     ax.fill_between(interp_recall, prc_lower, prc_upper, alpha=0.5)
 
